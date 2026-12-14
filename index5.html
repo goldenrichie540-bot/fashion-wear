@@ -1,0 +1,1208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISM & THREAD | Fashion Without Limits</title>
+
+<!-- TAILWIND CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                ink: "#171522",
+                violet: "#8b5cf6",
+                pink: "#f472b6"
+            },
+            fontFamily: {
+                display: ["Playfair Display", "serif"],
+                body: ["DM Sans", "sans-serif"]
+            }
+        }
+    }
+}
+</script>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf9fc;
+    color: #171522;
+    overflow-x: hidden;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        90deg,
+        #f472b6,
+        #a78bfa,
+        #60a5fa,
+        #34d399,
+        #facc15
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbow 5s linear infinite;
+}
+
+.rainbow-border {
+    background: linear-gradient(
+        110deg,
+        #ff4da6,
+        #a855f7,
+        #3b82f6,
+        #10b981,
+        #facc15
+    );
+    background-size: 300%;
+    animation: rainbow 6s linear infinite;
+}
+
+.glass {
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.7);
+    box-shadow: 0 10px 40px rgba(40,20,80,.07);
+}
+
+@keyframes rainbow {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes pulseGlow {
+    0%,100% { box-shadow: 0 0 15px #c084fc30; }
+    50% { box-shadow: 0 0 40px #c084fc80; }
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-float {
+    animation: float 5s ease-in-out infinite;
+}
+
+.animate-glow {
+    animation: pulseGlow 3s infinite;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.product-card {
+    transition: .4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-9px);
+}
+
+.product-card img {
+    transition: .6s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.08);
+}
+
+.product-image {
+    overflow: hidden;
+    position: relative;
+    background: #eee;
+}
+
+.cart-drawer {
+    transition: transform .4s ease;
+    transform: translateX(110%);
+}
+
+.cart-drawer.open {
+    transform: translateX(0);
+}
+
+.overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+}
+
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.filter-btn.active {
+    background: #171522;
+    color: white;
+}
+
+.toast {
+    transform: translateY(100px);
+    opacity: 0;
+    transition: .4s;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="fixed top-0 left-0 w-full z-40 glass">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex justify-between items-center">
+
+        <a href="#home" class="text-2xl font-extrabold tracking-tighter">
+            PRISM<span class="gradient-text">&</span>THREAD<span class="text-violet-500">.</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold">
+            <a href="#home" class="hover:text-violet-500">Home</a>
+            <a href="#shop" class="hover:text-violet-500">Shop</a>
+            <a href="#story" class="hover:text-violet-500">Our Story</a>
+            <a href="#collections" class="hover:text-violet-500">Collections</a>
+            <a href="#contact" class="hover:text-violet-500">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-5">
+
+            <button onclick="openSearch()" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass text-lg"></i>
+            </button>
+
+            <button onclick="toggleCart()" class="relative" aria-label="Shopping cart">
+                <i class="fa-solid fa-bag-shopping text-xl"></i>
+                <span id="cartCount" class="absolute -top-3 -right-3 bg-violet-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+            </button>
+
+            <button onclick="toggleMobile()" class="lg:hidden text-xl" aria-label="Mobile menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden p-6 bg-white/95 space-y-5">
+        <a href="#home" class="block">Home</a>
+        <a href="#shop" class="block">Shop</a>
+        <a href="#story" class="block">Our Story</a>
+        <a href="#collections" class="block">Collections</a>
+        <a href="#contact" class="block">Contact</a>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section id="home" class="pt-32 pb-20 px-5 md:px-10 min-h-screen flex items-center relative overflow-hidden">
+
+    <div class="absolute -top-20 -right-20 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 -left-20 w-96 h-96 bg-pink-300/30 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center relative z-10">
+
+        <div class="reveal">
+            <span class="inline-block bg-purple-100 text-purple-700 rounded-full px-5 py-2 text-xs font-bold tracking-widest mb-7">
+                ✦ STYLE HAS NO BOUNDARIES
+            </span>
+
+            <h1 class="font-display text-6xl md:text-8xl font-bold leading-tight">
+                Wear Your
+                <span class="gradient-text">True</span>
+                Colors.
+            </h1>
+
+            <p class="text-gray-500 text-lg leading-8 mt-7 max-w-lg">
+                Fashion is an expression of who you are.
+                Discover bold designs, beautiful outfits and
+                collections made for everybody.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-9">
+                <a href="#shop" class="rainbow-border text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition">
+                    SHOP COLLECTION <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+
+                <a href="#story" class="glass px-8 py-4 rounded-full font-bold hover:scale-105 transition">
+                    Our Story
+                </a>
+            </div>
+
+            <div class="flex items-center gap-5 mt-12">
+                <div class="flex -space-x-3">
+                    <img src="https://i.pravatar.cc/80?img=12" class="w-10 h-10 rounded-full border-2 border-white" alt="Customer">
+                    <img src="https://i.pravatar.cc/80?img=32" class="w-10 h-10 rounded-full border-2 border-white" alt="Customer">
+                    <img src="https://i.pravatar.cc/80?img=44" class="w-10 h-10 rounded-full border-2 border-white" alt="Customer">
+                </div>
+
+                <div>
+                    <p class="font-bold text-sm">Fashion for everyone</p>
+                    <p class="text-gray-400 text-xs">Express yourself. Be yourself.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative animate-float reveal">
+
+            <div class="rainbow-border p-1 rounded-[35px] animate-glow">
+                <div class="bg-white p-2 rounded-[32px]">
+                    <img
+                    src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85"
+                    class="w-full h-[480px] md:h-[600px] object-cover rounded-[28px]"
+                    alt="Fashion editorial model">
+                </div>
+            </div>
+
+            <div class="glass absolute -bottom-7 -left-5 md:-left-12 p-5 rounded-2xl">
+                <p class="text-xs text-gray-500">THE NEW COLLECTION</p>
+                <h3 class="font-display text-2xl font-bold">BE BOLD.</h3>
+                <p class="text-violet-600 font-bold text-sm">BE YOU. ✦</p>
+            </div>
+
+            <div class="glass absolute top-10 -right-3 md:-right-8 rounded-2xl p-4">
+                <i class="fa-solid fa-heart text-pink-500 text-2xl"></i>
+                <p class="text-xs font-bold mt-2">LOVE YOUR STYLE</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- MOVING TEXT -->
+
+<div class="rainbow-border py-4 overflow-hidden">
+    <div class="marquee-track text-white font-bold tracking-widest text-sm">
+        <span class="px-8">FASHION FOR EVERYONE ✦</span>
+        <span class="px-8">LOVE IS LOVE 🌈</span>
+        <span class="px-8">BE YOURSELF ✦</span>
+        <span class="px-8">STYLE WITHOUT LABELS 🌈</span>
+        <span class="px-8">FASHION FOR EVERYONE ✦</span>
+        <span class="px-8">LOVE IS LOVE 🌈</span>
+        <span class="px-8">BE YOURSELF ✦</span>
+        <span class="px-8">STYLE WITHOUT LABELS 🌈</span>
+    </div>
+</div>
+
+<!-- COLLECTIONS -->
+
+<section id="collections" class="py-24 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center reveal mb-14">
+            <p class="text-violet-600 font-bold tracking-widest text-xs">CURATED FOR YOU</p>
+            <h2 class="font-display text-5xl font-bold mt-4">Explore Our World</h2>
+            <p class="text-gray-500 mt-4">Find the style that speaks to you.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <a href="#shop" onclick="selectCategory('streetwear')" class="relative rounded-3xl overflow-hidden group h-96">
+                <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Streetwear fashion">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                <div class="absolute bottom-8 left-7 text-white">
+                    <p class="text-xs tracking-widest">01 / EXPRESSION</p>
+                    <h3 class="font-display text-4xl font-bold">Streetwear</h3>
+                    <p class="mt-2 text-sm">Explore collection →</p>
+                </div>
+            </a>
+
+            <a href="#shop" onclick="selectCategory('casual')" class="relative rounded-3xl overflow-hidden group h-96">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Casual fashion">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                <div class="absolute bottom-8 left-7 text-white">
+                    <p class="text-xs tracking-widest">02 / EVERYDAY</p>
+                    <h3 class="font-display text-4xl font-bold">Casual Wear</h3>
+                    <p class="mt-2 text-sm">Explore collection →</p>
+                </div>
+            </a>
+
+            <a href="#shop" onclick="selectCategory('accessories')" class="relative rounded-3xl overflow-hidden group h-96">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Fashion accessories">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                <div class="absolute bottom-8 left-7 text-white">
+                    <p class="text-xs tracking-widest">03 / DETAILS</p>
+                    <h3 class="font-display text-4xl font-bold">Accessories</h3>
+                    <p class="mt-2 text-sm">Explore collection →</p>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- SHOP -->
+
+<section id="shop" class="bg-white py-24 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12 reveal">
+
+            <div>
+                <p class="text-violet-600 font-bold tracking-widest text-xs">THE PRISM EDIT</p>
+                <h2 class="font-display text-5xl font-bold mt-3">Shop The Latest</h2>
+                <p class="text-gray-500 mt-3">Your wardrobe. Your rules.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search fashion..."
+                    class="border border-gray-200 rounded-full px-5 py-3 outline-none focus:border-violet-500 w-full sm:w-48"
+                    oninput="renderProducts()">
+
+                <select id="sortSelect" onchange="renderProducts()" class="border border-gray-200 rounded-full px-4 py-3 outline-none">
+                    <option value="default">Sort by</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="name">Name A-Z</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mb-10" id="filters">
+            <button class="filter-btn active px-6 py-3 rounded-full text-sm font-bold border" data-category="all">All Items</button>
+            <button class="filter-btn px-6 py-3 rounded-full text-sm font-bold border" data-category="streetwear">Streetwear</button>
+            <button class="filter-btn px-6 py-3 rounded-full text-sm font-bold border" data-category="casual">Casual</button>
+            <button class="filter-btn px-6 py-3 rounded-full text-sm font-bold border" data-category="accessories">Accessories</button>
+        </div>
+
+        <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+
+        <p id="emptyMessage" class="hidden text-center text-gray-500 py-12">
+            No products found. Try another search.
+        </p>
+
+    </div>
+</section>
+
+<!-- STORY -->
+
+<section id="story" class="py-24 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+
+        <div class="reveal">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" class="w-full h-[500px] object-cover rounded-[30px]" alt="Fashion campaign">
+        </div>
+
+        <div class="reveal">
+            <p class="text-violet-600 font-bold tracking-widest text-xs">OUR PHILOSOPHY</p>
+
+            <h2 class="font-display text-5xl md:text-6xl font-bold mt-5 leading-tight">
+                Fashion Is For <span class="gradient-text">Everyone.</span>
+            </h2>
+
+            <p class="text-gray-500 leading-8 mt-7">
+                PRISM & THREAD was created around one simple belief:
+                everybody deserves to feel confident in what they wear.
+            </p>
+
+            <p class="text-gray-500 leading-8 mt-5">
+                We celebrate diversity, individuality and LGBTQ+ inclusion.
+                Our designs are inspired by the beauty of being yourself.
+                We believe fashion should never be restricted by labels.
+            </p>
+
+            <a href="#shop" class="inline-block mt-8 bg-ink text-white px-8 py-4 rounded-full font-bold hover:bg-violet-600 transition">
+                FIND YOUR STYLE →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- VALUES -->
+
+<section class="bg-[#171522] text-white py-24 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center mb-14 reveal">
+            <p class="text-pink-400 tracking-widest font-bold text-xs">MORE THAN FASHION</p>
+            <h2 class="font-display text-5xl font-bold mt-4">Our Values</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+
+            <div class="glass !bg-white/5 !border-white/10 p-8 rounded-2xl text-center">
+                <i class="fa-solid fa-rainbow text-4xl text-pink-400"></i>
+                <h3 class="font-bold text-xl mt-5">Inclusivity</h3>
+                <p class="text-gray-400 text-sm mt-3 leading-7">Everyone deserves to belong and feel welcome.</p>
+            </div>
+
+            <div class="glass !bg-white/5 !border-white/10 p-8 rounded-2xl text-center">
+                <i class="fa-solid fa-heart text-4xl text-pink-400"></i>
+                <h3 class="font-bold text-xl mt-5">Acceptance</h3>
+                <p class="text-gray-400 text-sm mt-3 leading-7">Celebrate people for who they truly are.</p>
+            </div>
+
+            <div class="glass !bg-white/5 !border-white/10 p-8 rounded-2xl text-center">
+                <i class="fa-solid fa-star text-4xl text-pink-400"></i>
+                <h3 class="font-bold text-xl mt-5">Creativity</h3>
+                <p class="text-gray-400 text-sm mt-3 leading-7">Express your personality through fashion.</p>
+            </div>
+
+            <div class="glass !bg-white/5 !border-white/10 p-8 rounded-2xl text-center">
+                <i class="fa-solid fa-hand-holding-heart text-4xl text-pink-400"></i>
+                <h3 class="font-bold text-xl mt-5">Community</h3>
+                <p class="text-gray-400 text-sm mt-3 leading-7">Building a welcoming fashion community.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="py-24 px-5">
+    <div class="max-w-4xl mx-auto rainbow-border p-1 rounded-[30px]">
+        <div class="bg-white rounded-[27px] text-center p-10 md:p-16">
+
+            <i class="fa-regular fa-envelope text-4xl text-violet-600"></i>
+
+            <h2 class="font-display text-4xl font-bold mt-5">Join The Fashion Club</h2>
+
+            <p class="text-gray-500 mt-4">Get new collection updates and exclusive offers.</p>
+
+            <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto mt-8">
+                <input id="newsletterEmail" type="email" placeholder="Enter your email address" required class="flex-1 min-w-0 border rounded-full px-6 py-4 outline-none focus:border-violet-500">
+                <button class="bg-ink text-white px-8 py-4 rounded-full font-bold hover:bg-violet-600 transition">SUBSCRIBE</button>
+            </form>
+
+            <p id="newsletterMessage" class="text-sm text-violet-600 mt-4" aria-live="polite"></p>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="bg-white py-20 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-14">
+
+        <div>
+            <p class="text-violet-600 tracking-widest font-bold text-xs">LET'S TALK</p>
+            <h2 class="font-display text-5xl font-bold mt-5">We'd Love To Hear From You.</h2>
+
+            <p class="text-gray-500 mt-6 leading-8">
+                Have a question about a product, an order or our collections?
+                Send us a message.
+            </p>
+
+            <div class="mt-9 space-y-5">
+                <p><i class="fa-solid fa-envelope text-violet-600 mr-3"></i> hello@prismandthread.com</p>
+                <p><i class="fa-solid fa-location-dot text-violet-600 mr-3"></i> Lagos, Nigeria</p>
+                <p><i class="fa-solid fa-clock text-violet-600 mr-3"></i> Monday - Saturday</p>
+            </div>
+        </div>
+
+        <form id="contactForm" class="space-y-4">
+            <input id="contactName" required placeholder="Your Name" class="w-full border rounded-xl p-4 outline-none focus:border-violet-500">
+            <input id="contactEmail" type="email" required placeholder="Email Address" class="w-full border rounded-xl p-4 outline-none focus:border-violet-500">
+            <textarea id="contactMessage" required placeholder="Your Message" class="w-full border rounded-xl p-4 h-36 outline-none focus:border-violet-500"></textarea>
+            <button class="rainbow-border text-white font-bold px-8 py-4 rounded-xl w-full">SEND MESSAGE →</button>
+            <p id="contactFeedback" class="text-violet-600 text-sm" aria-live="polite"></p>
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="bg-[#171522] text-white px-6 py-12">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row justify-between gap-8">
+
+            <div>
+                <h2 class="font-bold text-3xl">PRISM<span class="gradient-text">&</span>THREAD.</h2>
+                <p class="text-gray-400 mt-4">Fashion without limits. Style without labels.</p>
+            </div>
+
+            <div class="flex gap-5 text-xl">
+                <a href="#" aria-label="Instagram" class="hover:text-pink-400"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="TikTok" class="hover:text-pink-400"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#" aria-label="Facebook" class="hover:text-pink-400"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" aria-label="Pinterest" class="hover:text-pink-400"><i class="fa-brands fa-pinterest"></i></a>
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/10 mt-10 pt-7 text-center text-gray-500 text-sm">
+            © 2026 PRISM & THREAD. All rights reserved. Made with ♥ and creativity.
+        </div>
+
+    </div>
+</footer>
+
+<!-- SEARCH MODAL -->
+
+<div id="searchModal" class="overlay fixed inset-0 z-[80] bg-black/60 flex items-start justify-center p-5 pt-32">
+    <div class="glass bg-white w-full max-w-xl rounded-2xl p-6">
+        <div class="flex justify-between mb-5">
+            <h3 class="font-bold text-xl">Find Your Style</h3>
+            <button onclick="closeSearch()" aria-label="Close search"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <input id="modalSearch" placeholder="Search products..." class="w-full border p-4 rounded-xl outline-none focus:border-violet-500" oninput="syncSearch(this.value)">
+        <button onclick="closeSearch();document.getElementById('shop').scrollIntoView()" class="btn w-full">View Results</button>
+    </div>
+</div>
+
+<!-- CART OVERLAY -->
+
+<div id="cartOverlay" class="overlay fixed inset-0 bg-black/50 z-[90]" onclick="toggleCart()"></div>
+
+<!-- CART DRAWER -->
+
+<aside id="cartDrawer" class="cart-drawer fixed right-0 top-0 h-full w-full max-w-md bg-white z-[100] shadow-2xl flex flex-col">
+
+    <div class="p-6 border-b flex justify-between items-center">
+        <div>
+            <h2 class="font-display text-3xl font-bold">Your Bag</h2>
+            <p class="text-sm text-gray-400">Your fashion picks.</p>
+        </div>
+        <button onclick="toggleCart()" aria-label="Close cart" class="text-2xl"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-5"></div>
+
+    <div class="border-t p-6">
+        <div class="flex justify-between text-lg font-bold mb-5">
+            <span>Total</span>
+            <span id="cartTotal">₦0</span>
+        </div>
+        <p class="text-xs text-gray-400 mb-4">Delivery fees are calculated separately.</p>
+        <button onclick="checkout()" class="w-full bg-ink text-white p-4 rounded-xl font-bold hover:bg-violet-600 transition">
+            PROCEED TO CHECKOUT →
+        </button>
+    </div>
+
+</aside>
+
+<!-- CHECKOUT MODAL -->
+
+<div id="checkoutModal" class="overlay fixed inset-0 z-[110] bg-black/60 flex items-center justify-center p-5">
+    <div class="bg-white rounded-3xl p-7 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="font-display text-3xl font-bold">Checkout</h2>
+            <button onclick="closeCheckout()" aria-label="Close checkout"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+
+        <form id="checkoutForm" class="space-y-4">
+            <input id="buyerName" required placeholder="Full Name" class="w-full border rounded-xl p-4">
+            <input id="buyerEmail" type="email" required placeholder="Email Address" class="w-full border rounded-xl p-4">
+            <input id="buyerPhone" type="tel" required placeholder="Phone Number" class="w-full border rounded-xl p-4">
+            <input id="buyerAddress" required placeholder="Delivery Address" class="w-full border rounded-xl p-4">
+
+            <div class="bg-purple-50 rounded-xl p-4">
+                <p class="text-gray-500 text-sm">Order total</p>
+                <h3 id="checkoutTotal" class="font-bold text-2xl">₦0</h3>
+            </div>
+
+            <p class="text-xs text-gray-500">Demo checkout: no payment is collected. A real payment provider must be connected before accepting orders.</p>
+
+            <button type="submit" class="w-full bg-violet-600 text-white rounded-xl p-4 font-bold">
+                PLACE DEMO ORDER
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<!-- TOAST -->
+
+<div id="toast" role="status" aria-live="polite" class="toast fixed bottom-6 right-6 z-[120] bg-ink text-white px-6 py-4 rounded-xl shadow-xl">
+    <span id="toastText">Added to bag!</span>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// PRODUCT DATABASE
+
+const products = [
+    {
+        id: 1,
+        name: "Rainbow Oversized Tee",
+        category: "streetwear",
+        price: 18500,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85",
+        badge: "BESTSELLER"
+    },
+    {
+        id: 2,
+        name: "Urban Street Jacket",
+        category: "streetwear",
+        price: 42000,
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=85",
+        badge: "NEW"
+    },
+    {
+        id: 3,
+        name: "Classic Casual Fit",
+        category: "casual",
+        price: 24000,
+        image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=85",
+        badge: "POPULAR"
+    },
+    {
+        id: 4,
+        name: "Premium Denim",
+        category: "casual",
+        price: 35000,
+        image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=85",
+        badge: ""
+    },
+    {
+        id: 5,
+        name: "Fashion Crossbody Bag",
+        category: "accessories",
+        price: 28000,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85",
+        badge: "NEW"
+    },
+    {
+        id: 6,
+        name: "Minimal Sneakers",
+        category: "streetwear",
+        price: 45000,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85",
+        badge: ""
+    },
+    {
+        id: 7,
+        name: "Everyday Sunglasses",
+        category: "accessories",
+        price: 12000,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85",
+        badge: "TRENDING"
+    },
+    {
+        id: 8,
+        name: "Elegant Fashion Shirt",
+        category: "casual",
+        price: 22000,
+        image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=85",
+        badge: ""
+    }
+];
+
+let cart = [];
+let wishlist = new Set();
+let activeCategory = "all";
+let toastTimer;
+
+// FORMAT CURRENCY
+
+function formatMoney(amount) {
+    return "₦" + amount.toLocaleString("en-NG");
+}
+
+// RENDER PRODUCTS
+
+function renderProducts() {
+
+    const grid = document.getElementById("productGrid");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const sort = document.getElementById("sortSelect").value;
+
+    let filtered = products.filter(product => {
+
+        const matchesCategory =
+            activeCategory === "all" ||
+            product.category === activeCategory;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    if(sort === "low") {
+        filtered.sort((a,b) => a.price - b.price);
+    }
+
+    if(sort === "high") {
+        filtered.sort((a,b) => b.price - a.price);
+    }
+
+    if(sort === "name") {
+        filtered.sort((a,b) => a.name.localeCompare(b.name));
+    }
+
+    document.getElementById("emptyMessage").classList.toggle(
+        "hidden", filtered.length > 0
+    );
+
+    grid.innerHTML = filtered.map(product => `
+
+        <article class="product-card">
+
+            <div class="product-image rounded-2xl">
+
+                <img src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                class="w-full h-80 object-cover">
+
+                ${product.badge ? `
+                    <span class="absolute top-4 left-4 bg-white px-3 py-2 rounded-full text-xs font-bold">
+                        ${product.badge}
+                    </span>
+                ` : ""}
+
+                <button
+                onclick="toggleWishlist(${product.id})"
+                aria-label="Toggle wishlist"
+                class="absolute top-4 right-4 bg-white w-10 h-10 rounded-full shadow flex items-center justify-center">
+
+                    <i class="${wishlist.has(product.id) ? "fa-solid text-pink-500" : "fa-regular"} fa-heart"></i>
+
+                </button>
+
+                <button
+                onclick="addToCart(${product.id})"
+                class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-lg py-4 rounded-xl font-bold hover:bg-violet-600 hover:text-white transition">
+
+                    <i class="fa-solid fa-bag-shopping mr-2"></i> ADD TO BAG
+
+                </button>
+
+            </div>
+
+            <div class="pt-5">
+                <p class="text-xs uppercase tracking-widest text-violet-500 font-bold">
+                    ${product.category}
+                </p>
+
+                <h3 class="font-bold text-lg mt-2">${product.name}</h3>
+
+                <div class="flex justify-between items-center mt-3">
+                    <span class="font-bold text-xl">${formatMoney(product.price)}</span>
+                    <span class="text-yellow-500 text-sm">★★★★★</span>
+                </div>
+            </div>
+
+        </article>
+
+    `).join("");
+
+}
+
+// FILTERS
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        activeCategory = button.dataset.category;
+
+        renderProducts();
+
+    });
+
+});
+
+function selectCategory(category) {
+
+    activeCategory = category;
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.category === category
+        );
+    });
+
+    renderProducts();
+
+}
+
+// SEARCH
+
+function openSearch() {
+    document.getElementById("searchModal").classList.add("show");
+    document.getElementById("modalSearch").focus();
+}
+
+function closeSearch() {
+    document.getElementById("searchModal").classList.remove("show");
+}
+
+function syncSearch(value) {
+    document.getElementById("searchInput").value = value;
+    renderProducts();
+}
+
+// WISHLIST
+
+function toggleWishlist(id) {
+
+    if(wishlist.has(id)) {
+        wishlist.delete(id);
+        showToast("Removed from wishlist");
+    } else {
+        wishlist.add(id);
+        showToast("Added to your wishlist ♥");
+    }
+
+    renderProducts();
+
+}
+
+// CART
+
+function addToCart(id) {
+
+    const product = products.find(item => item.id === id);
+
+    const existing = cart.find(item => item.id === id);
+
+    if(existing) {
+        existing.quantity++;
+    } else {
+        cart.push({...product, quantity: 1});
+    }
+
+    updateCart();
+    showToast(product.name + " added to your bag!");
+
+}
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(item => item.id === id);
+
+    if(!item) return;
+
+    item.quantity += amount;
+
+    if(item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== id);
+    }
+
+    updateCart();
+
+}
+
+function removeItem(id) {
+
+    cart = cart.filter(item => item.id !== id);
+
+    updateCart();
+    showToast("Item removed");
+
+}
+
+function updateCart() {
+
+    const container = document.getElementById("cartItems");
+
+    const count = cart.reduce(
+        (total,item) => total + item.quantity, 0
+    );
+
+    const total = cart.reduce(
+        (sum,item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("cartCount").textContent = count;
+    document.getElementById("cartTotal").textContent = formatMoney(total);
+    document.getElementById("checkoutTotal").textContent = formatMoney(total);
+
+    if(cart.length === 0) {
+
+        container.innerHTML = `
+            <div class="text-center py-20">
+                <i class="fa-solid fa-bag-shopping text-5xl text-gray-300"></i>
+                <h3 class="font-bold text-xl mt-5">Your bag is empty</h3>
+                <p class="text-gray-400 mt-2">Discover something you love.</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML = cart.map(item => `
+
+        <div class="flex gap-4 border-b pb-5">
+
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover rounded-xl">
+
+            <div class="flex-1">
+
+                <h3 class="font-bold">${item.name}</h3>
+
+                <p class="text-violet-600 font-bold mt-2">${formatMoney(item.price)}</p>
+
+                <div class="flex items-center gap-4 mt-3">
+
+                    <button onclick="changeQuantity(${item.id},-1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-full bg-gray-100">−</button>
+
+                    <span>${item.quantity}</span>
+
+                    <button onclick="changeQuantity(${item.id},1)" aria-label="Increase quantity" class="w-7 h-7 rounded-full bg-gray-100">+</button>
+
+                    <button onclick="removeItem(${item.id})" aria-label="Remove item" class="text-red-500 ml-auto">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+// OPEN AND CLOSE CART
+
+function toggleCart() {
+
+    document.getElementById("cartDrawer").classList.toggle("open");
+
+    document.getElementById("cartOverlay").classList.toggle("show");
+
+}
+
+// CHECKOUT
+
+function checkout() {
+
+    if(cart.length === 0) {
+        showToast("Your shopping bag is empty");
+        return;
+    }
+
+    toggleCart();
+
+    document.getElementById("checkoutModal").classList.add("show");
+
+}
+
+function closeCheckout() {
+    document.getElementById("checkoutModal").classList.remove("show");
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if(cart.length === 0) {
+        showToast("Your shopping bag is empty");
+        closeCheckout();
+        return;
+    }
+
+    const order = {
+        customer: document.getElementById("buyerName").value,
+        email: document.getElementById("buyerEmail").value,
+        phone: document.getElementById("buyerPhone").value,
+        address: document.getElementById("buyerAddress").value,
+        items: cart.map(item => ({
+            id: item.id,
+            name: item.name,
+            quantity: item.quantity,
+            price: item.price
+        })),
+        total: cart.reduce(
+            (sum,item) => sum + item.price * item.quantity, 0
+        ),
+        date: new Date().toISOString()
+    };
+
+    // Demo order only. No payment or server submission.
+    console.log("Demo order:", order);
+
+    cart = [];
+    updateCart();
+    closeCheckout();
+
+    this.reset();
+
+    showToast("Demo order completed! Thank you for shopping.");
+
+});
+
+// NEWSLETTER
+
+document.getElementById("newsletterForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("newsletterEmail").value;
+
+    document.getElementById("newsletterMessage").textContent =
+        "Thank you! Your subscription demo is complete.";
+
+    console.log("Newsletter signup demo:", email);
+
+    this.reset();
+
+});
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("contactName").value.trim();
+
+    document.getElementById("contactFeedback").textContent =
+        "Thank you, " + name + "! Your demo message has been validated.";
+
+    console.log("Demo contact submission", {
+        name,
+        email: document.getElementById("contactEmail").value,
+        message: document.getElementById("contactMessage").value
+    });
+
+    this.reset();
+
+});
+
+// MOBILE MENU
+
+function toggleMobile() {
+
+    document.getElementById("mobileMenu").classList.toggle("hidden");
+
+}
+
+document.querySelectorAll("#mobileMenu a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        document.getElementById("mobileMenu").classList.add("hidden");
+    });
+
+});
+
+// TOAST NOTIFICATION
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    document.getElementById("toastText").textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+
+}
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {threshold: 0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// INITIALIZE WEBSITE
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
